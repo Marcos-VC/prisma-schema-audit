@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Clean model: has @id, @updatedAt, @unique on email, and no FK issues
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Triggers PRISMA001 (authorId missing @@index), PRISMA002 (missing @updatedAt),
+// PRISMA004 (slug without @unique/@@index), PRISMA005 (relation without onDelete)
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  slug      String
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+// Triggers PRISMA003 (missing @id or @@id) and PRISMA004 (username without @unique/@@index)
+model AuditLog {
+  username  String
+  action    String
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,83 @@
+{
+  "name": "prisma-schema-quick-audit",
+  "displayName": "Prisma Schema Quick-Audit",
+  "description": "Zero-dependency static analyzer and linter for Prisma schemas. Detects missing foreign key indexes, missing primary keys, missing @updatedAt, unindexed unique lookup fields, and relations without explicit onDelete.",
+  "version": "1.0.0",
+  "publisher": "MarcosVC",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "prisma",
+    "schema",
+    "linter",
+    "audit",
+    "diagnostics",
+    "index",
+    "foreign key"
+  ],
+  "activationEvents": [
+    "onLanguage:prisma",
+    "workspaceContains:**/*.prisma"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prismaQuickAudit.showSummary",
+        "title": "Prisma Audit: Show Summary"
+      }
+    ],
+    "configuration": {
+      "title": "Prisma Schema Quick-Audit",
+      "properties": {
+        "prismaQuickAudit.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Prisma Schema Quick-Audit diagnostics."
+        },
+        "prismaQuickAudit.rules.PRISMA001": {
+          "type": "boolean",
+          "default": true,
+          "description": "PRISMA001 (Warning): Detect scalar foreign key fields in @relation(fields: [...]) without @@index, @unique, or @id."
+        },
+        "prismaQuickAudit.rules.PRISMA002": {
+          "type": "boolean",
+          "default": true,
+          "description": "PRISMA002 (Info): Warn when a model does not have a field with @updatedAt."
+        },
+        "prismaQuickAudit.rules.PRISMA003": {
+          "type": "boolean",
+          "default": true,
+          "description": "PRISMA003 (Error): Report an error when a model does not declare a primary key (@id or @@id)."
+        },
+        "prismaQuickAudit.rules.PRISMA004": {
+          "type": "boolean",
+          "default": true,
+          "description": "PRISMA004 (Info): Hint when a model has email, slug, or username fields without @unique or @@index."
+        },
+        "prismaQuickAudit.rules.PRISMA005": {
+          "type": "boolean",
+          "default": true,
+          "description": "PRISMA005 (Warning): Warn when a @relation(...) attribute does not explicitly specify onDelete."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -p ./ -w",
+    "test": "npm run compile && node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
